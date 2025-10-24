@@ -1,9 +1,11 @@
 import React from 'react'
 
-const = () => {
+const PokemonCard = () => {
   return (
-    <div</div>
+    <div>
+        PokemonCard
+    </div>
   )
 }
 
-export default
+export default PokemonCard
