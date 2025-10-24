@@ -54,5 +54,5 @@ app.length("/api/pokemon/:nameOrId",async(req,res)=>{
 
 // Executando o servidor
 app.listen(port,()=>{
-    console.log(`Servidor rodando em http://localhost:${port}`)
+    console.log(`Servidor rodando em https://localhost:${port}`)
 })

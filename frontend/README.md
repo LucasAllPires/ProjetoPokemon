@@ -19,3 +19,5 @@ No
 # Executar o projeto
 
 npm run dev
+
+# dependencia para executar o projeto
