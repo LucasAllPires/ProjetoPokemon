@@ -1,37 +1,38 @@
 const express = require("express");
-const axios = require("axios");
-const cors = require("cors");
+const axios =require("axios");
+const cors = require("cors")
 
 //instância
-const app=express;
+const app=express();
 //porta
-const port=5001;
-//url da api do pokémon
-const API_URL ="https://pokeapi.co/api/v2"
+const port =5001;
+//url da api do pokemon
+const API_URL ="https://pokeapi.co/api/v2";
 
 //Middleware
 app.use(cors());
 app.use(express.json());
 
 //Rota para buscar o pokemon pelo nome ou id
-app.length("/api/pokemon/:nameOrId",async(req,res)=>{
+app.get("/api/pokemon/:nameOrId",async(req,res)=>{
 //desestruturação para pegar o nome ou id
-    const {nameOrId} = req.params;
+    const {nameOrId}= req.params;
 
     //converter para minuscula, caso seja nome
-    const identificarPokemon = nameOrId.toLowerCase;
+    const idenficarPokemon= nameOrId.toLowerCase();
 
     try{
 
         //buscar dados do pokemon
-        const response = await axios.get(`${API_URL}/pokemon/${identificarPokemon}`);
+        const response = await axios.get(`${API_URL}/pokemon/${idenficarPokemon}`);
         const pokemonData = response.data;
 
-        //pegar as informações da descrição das espécies do pokemon
+        //pegar as informações da descricação das especies do pokemon
         const especiePokemon = await axios.get(pokemonData.species.url);
         const especieData = especiePokemon.data;
 
-        //montar o objeto com as informacoes do pokemon
+        //montar o objeto com as informações do pokemon
+
         const cardData ={
             id: pokemonData.id,
             name: pokemonData.name,
@@ -46,13 +47,14 @@ app.length("/api/pokemon/:nameOrId",async(req,res)=>{
         };
         res.json(cardData);
 
-    }catch(error){
-        return res.status(500).json({message:"Erro ao conectar servidor"});
     }
-
+    catch(error){
+        return res.status(500).json({message:"Erro ao conectar ao servidor"});
+    }
 })
 
-// Executando o servidor
+
+//Executando o Servidor
 app.listen(port,()=>{
-    console.log(`Servidor rodando em https://localhost:${port}`)
+    console.log(`Servirdo rodando em http://localhost:${port}`)
 })
